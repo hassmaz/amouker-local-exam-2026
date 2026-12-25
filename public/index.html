@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برنامج تدبير الامتحان المحلي | مجموعة مدارس أموكر</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#12345a;--blue:#1d5d91;--gold:#c79b42;--bg:#f3f6fa;--line:#dce4ed;--ink:#203044;--muted:#66788a;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,"Arial",sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:#fff}button.secondary{background:#e8eef5;color:var(--navy);border:1px solid var(--line)}button.danger{background:#a83b3b}.top{background:linear-gradient(115deg,#102e50,#1c5c8d);color:#fff;padding:22px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.top h1{font-size:22px;margin:0 0 7px}.top p{margin:0;color:#dce8f4;font-size:13px}.top .year{border:1px solid #ffffff55;padding:9px 14px;border-radius:9px}.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 100px)}aside{background:#fff;border-left:1px solid var(--line);padding:18px 12px}.navbtn{display:block;width:100%;text-align:right;background:transparent;color:#31465b;margin:4px 0;padding:12px;border-radius:8px}.navbtn.active,.navbtn:hover{background:#eaf2f9;color:var(--navy);font-weight:bold}.main{padding:24px;max-width:1500px;width:100%;margin:auto}.panel{display:none}.panel.active{display:block}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.heading h2{margin:0;color:var(--navy);font-size:21px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #163b5c08}.stats{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);padding:16px;border-radius:11px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:26px;color:var(--navy);margin-top:7px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin:8px 0}.field label{font-size:13px;color:#526579;font-weight:bold}.field input,.field select,.field textarea,input[type=text],input[type=number],select{border:1px solid #cbd6e2;border-radius:7px;padding:10px;background:#fff;min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;background:#fff;min-width:720px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;font-size:13px;white-space:nowrap}th{background:#edf3f8;color:var(--navy);position:sticky;top:0}tr:last-child td{border-bottom:0}.muted{color:var(--muted);font-size:13px}.tag{background:#eaf2f9;color:#1d527e;padding:4px 8px;border-radius:20px;font-size:12px}.notice{background:#fff8e9;border:1px solid #f0dcae;padding:12px;border-radius:8px;color:#765b20;font-size:13px}.checklist{display:flex;flex-wrap:wrap;gap:10px}.check{display:flex;align-items:center;gap:7px;background:#f5f8fb;border:1px solid var(--line);padding:8px 10px;border-radius:7px}.check input{width:17px;height:17px}.label-preview{background:#fff;border:2px dashed #9eacbb;padding:24px;max-width:750px;margin:15px auto;text-align:center;color:#182f48}.label-preview .ministry{font-size:12px;line-height:1.8;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:15px}.label-preview h2{font-size:25px;margin:12px 0;color:#12345a}.label-preview .big{font-size:44px;font-weight:bold;color:#12345a;margin:18px}.label-preview .info{font-size:17px;line-height:2}.label-preview .subjects{border:1px solid #8da2b6;padding:10px;margin-top:12px;min-height:50px}.smallnote{font-size:11px;color:#68798a;margin-top:14px}.footer{padding:18px;text-align:center;color:#8090a0;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;border-left:0;border-bottom:1px solid var(--line);gap:5px}.navbtn{white-space:nowrap;width:auto}.main{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media print{body{background:#fff}.top,aside,.heading,.no-print,.footer{display:none!important}.layout{display:block}.main{padding:0;max-width:none}.panel{display:none!important}.panel.printing{display:block!important}.card{box-shadow:none;border:0;padding:0}.label-preview{border:1px solid #333;max-width:none;page-break-after:always;margin:10mm;padding:15mm}.label-preview:last-child{page-break-after:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>برنامج تدبير الامتحان المحلي</h1><p>مجموعة مدارس أموكر · منظومة إعداد لوائح المترشحين ووثائق الامتحان</p></div><div class="year">الموسم الدراسي <b>2026-2027</b></div></header>
+<div class="layout">
+<aside class="no-print">
+<button class="navbtn active" data-panel="dashboard">لوحة القيادة</button>
+<button class="navbtn" data-panel="pupils">لوائح المترشحين</button>
+<button class="navbtn" data-panel="import">استيراد Excel</button>
+<button class="navbtn" data-panel="marks">شبكات التنقيط</button>
+<button class="navbtn" data-panel="documents">وثائق الامتحان</button>
+<button class="navbtn" data-panel="labels">ملصقات القاعة والأظرفة</button>
+<button class="navbtn" data-panel="backup">النسخ الاحتياطي والإعدادات</button>
+</aside>
+<main class="main">
+<section id="dashboard" class="panel active">
+<div class="heading"><h2>لوحة القيادة</h2><span class="tag">السادس ابتدائي – دورة يناير 2027</span></div>
+<div class="stats"><div class="stat"><small>مجموع المترشحين</small><strong id="sTotal">0</strong></div><div class="stat"><small>الوحدات المدرسية</small><strong id="sUnits">6</strong></div><div class="stat"><small>الحاضرون</small><strong id="sPresent">0</strong></div><div class="stat"><small>الغائبون</small><strong id="sAbsent">0</strong></div></div>
+<div class="card"><h3>ملخص حسب الوحدة المدرسية / مركز الإجراء</h3><div class="tablewrap"><table><thead><tr><th>الوحدة المدرسية</th><th>عدد المترشحين</th><th>الحاضرون</th><th>الغائبون</th></tr></thead><tbody id="unitSummary"></tbody></table></div></div>
+<div class="notice">تُحفظ البيانات محلياً في هذا المتصفح. احتفظ بنسخة احتياطية JSON بانتظام، خصوصاً قبل تغيير الجهاز أو المتصفح.</div>
+</section>
+
+<section id="pupils" class="panel">
+<div class="heading"><h2>لوائح المترشحين</h2><div class="actions no-print"><button onclick="addPupil()">إضافة مترشح</button><button class="secondary" onclick="printTable('pupilTable','لائحة المترشحين')">طباعة اللائحة</button></div></div>
+<div class="card">
+<div class="grid"><div class="field"><label>تصفية حسب الوحدة</label><select id="filterUnit" onchange="renderAll()"><option value="">كل الوحدات</option></select></div><div class="field"><label>بحث بالاسم أو رقم الامتحان</label><input id="searchPupil" oninput="renderPupils()" placeholder="اكتب الاسم أو الرقم"></div></div>
+<div class="tablewrap"><table id="pupilTable"><thead><tr><th>ر.ت</th><th>رقم الامتحان</th><th>النسب</th><th>الاسم</th><th>الجنس</th><th>تاريخ الازدياد</th><th>الوحدة / المركز</th><th>الحضور</th><th class="no-print">إجراء</th></tr></thead><tbody id="pupilRows"></tbody></table></div></div>
+</section>
+
+<section id="import" class="panel">
+<div class="heading"><h2>استيراد لوائح المترشحين من Excel</h2></div>
+<div class="card"><p>استورد ملف Excel بصيغة XLS أو XLSX. يحاول البرنامج التعرف تلقائياً على أعمدة الاسم والنسب والجنس وتاريخ الازدياد والوحدة المدرسية.</p>
+<div class="field"><label>ملف لائحة المترشحين</label><input id="excelFile" type="file" accept=".xlsx,.xls,.csv"></div>
+<div class="field"><label>الوحدة المدرسية الافتراضية إذا لم يتضمن الملف عمود الوحدة</label><select id="defaultUnit"></select></div>
+<div class="actions"><button onclick="importExcel()">استيراد الملف</button><button class="secondary" onclick="downloadTemplate()">تنزيل نموذج Excel CSV</button></div>
+<div id="importMessage" class="muted"></div>
+<div class="notice">الاستيراد يضيف السجلات إلى اللائحة الحالية ولا يحذفها. راجع اللائحة بعد الاستيراد واحذف التكرارات عند الحاجة.</div></div>
+</section>
+
+<section id="marks" class="panel">
+<div class="heading"><h2>شبكات التنقيط</h2></div>
+<div class="card">
+<div class="grid"><div class="field"><label>المادة</label><select id="markSubject" onchange="renderMarks()"></select></div><div class="field"><label>الوحدة المدرسية</label><select id="markUnit" onchange="renderMarks()"></select></div></div>
+<div class="tablewrap"><table><thead><tr><th>رقم الامتحان</th><th>النسب والاسم</th><th>النقطة / 10</th></tr></thead><tbody id="markRows"></tbody></table></div>
+<div class="actions no-print"><button onclick="printCurrentMarks()">طباعة شبكة التنقيط</button></div></div>
+</section>
+
+<section id="documents" class="panel">
+<div class="heading"><h2>وثائق الامتحان</h2></div>
+<div class="card"><p>إعداد وطباعة الوثائق انطلاقاً من بيانات المترشحين المسجلة.</p>
+<div class="grid">
+<div class="field"><label>الوحدة / مركز الإجراء</label><select id="docUnit" onchange="updateDocCount()"></select></div>
+<div class="field"><label>تاريخ إجراء الامتحان</label><input type="date" id="examDate" value="2027-01-20"></div>
+</div>
+<div class="actions"><button onclick="printCandidates()">لائحة المترشحين</button><button onclick="printAttendance()">لائحة الحضور والغياب</button><button onclick="printDeskCards()">بطائق الطاولات</button><button onclick="printMarksByUnit()">شبكات التنقيط</button></div>
+<div class="muted" id="docCount"></div></div>
+</section>
+
+<section id="labels" class="panel">
+<div class="heading"><h2>ملصقات القاعة وأظرفة الامتحان</h2></div>
+<div class="card no-print">
+<div class="grid"><div class="field"><label>مركز الإجراء / الوحدة المدرسية</label><select id="labelUnit" onchange="updateLabelPreview()"></select></div><div class="field"><label>تاريخ الامتحان</label><input id="labelDate" type="date" value="2027-01-20" onchange="updateLabelPreview()"></div></div>
+<div class="field"><label>اختيار مواد ظرف اليوم الأول (اختياري)</label><div class="checklist" id="day1Subjects"></div></div>
+<div class="field"><label>اختيار مواد ظرف اليوم الثاني (اختياري)</label><div class="checklist" id="day2Subjects"></div></div>
+<div class="notice">المواد لا تُدرج تلقائياً. اختر بنفسك المواد التي ستوضع داخل كل ظرف. يمكن ترك الاختيار فارغاً.</div>
+<div class="actions"><button onclick="printLabel('hall')">طباعة ملصق القاعة رقم 1</button><button onclick="printLabel('day1')">طباعة ظرف اليوم الأول</button><button onclick="printLabel('day2')">طباعة ظرف اليوم الثاني</button><button class="secondary" onclick="printAllLabels()">طباعة الملصقات الثلاثة</button></div>
+</div>
+<div id="labelPreviewArea">
+<div class="label-preview" id="hallPreview"></div><div class="label-preview" id="day1Preview"></div><div class="label-preview" id="day2Preview"></div>
+</div>
+</section>
+
+<section id="backup" class="panel">
+<div class="heading"><h2>النسخ الاحتياطي والإعدادات</h2></div>
+<div class="card"><div class="grid"><div class="field"><label>المؤسسة</label><input id="schoolName" value="مجموعة مدارس أموكر"></div><div class="field"><label>الموسم الدراسي</label><input id="schoolYear" value="2026-2027"></div><div class="field"><label>الأكاديمية</label><input id="academy" value="الأكاديمية الجهوية للتربية والتكوين لجهة بني ملال–خنيفرة"></div><div class="field"><label>المديرية الإقليمية</label><input id="directorate" value="المديرية الإقليمية ببني ملال"></div></div><div class="actions"><button onclick="saveSettings()">حفظ الإعدادات</button><button onclick="exportBackup()">تصدير نسخة JSON</button><button class="secondary" onclick="document.getElementById('backupFile').click()">استيراد نسخة JSON</button><input id="backupFile" type="file" accept=".json" hidden onchange="importBackup(event)"></div></div>
+</section>
+</main></div><div class="footer">برنامج تدبير الامتحان المحلي – مجموعة مدارس أموكر © 2026-2027</div>
+
+<script>
+const UNITS=['مركزية أموكر','أيت وعدوش','اتروزو','تداوت نوحانو','تالوين','تاركوين'];
+const SUBJECTS=['الرياضيات','اللغة الفرنسية','النشاط العلمي','اللغة العربية','التربية الإسلامية','الاجتماعيات'];
+const KEY='amouker_local_exam_2026_2027_v1';
+let db={pupils:[],marks:{},settings:{schoolName:'مجموعة مدارس أموكر',year:'2026-2027',academy:'الأكاديمية الجهوية للتربية والتكوين لجهة بني ملال–خنيفرة',directorate:'المديرية الإقليمية ببني ملال'},attendance:{}};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)db={...db,...x};}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function unitOptions(){return UNITS.map(u=>`<option>${u}</option>`).join('')}
+function init(){
+['filterUnit','defaultUnit','markUnit','docUnit','labelUnit'].forEach(id=>{const el=document.getElementById(id);el.innerHTML=(id==='filterUnit'?'<option value="">كل الوحدات</option>':'')+unitOptions()});
+document.getElementById('markSubject').innerHTML=SUBJECTS.map(s=>`<option>${s}</option>`).join('');
+['day1Subjects','day2Subjects'].forEach(id=>document.getElementById(id).innerHTML=SUBJECTS.map((s,i)=>`<label class="check"><input type="checkbox" value="${esc(s)}" onchange="updateLabelPreview()"> ${esc(s)}</label>`).join(''));
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.panel).classList.add('active');}));
+document.getElementById('schoolName').value=db.settings.schoolName;document.getElementById('schoolYear').value=db.settings.year;document.getElementById('academy').value=db.settings.academy;document.getElementById('directorate').value=db.settings.directorate;
+renderAll();updateLabelPreview();
+}
+function filtered(){let u=document.getElementById('filterUnit')?.value||'',q=(document.getElementById('searchPupil')?.value||'').trim().toLowerCase();return db.pupils.filter(p=>(!u||p.unit===u)&&(!q||`${p.last} ${p.first} ${p.examNo}`.toLowerCase().includes(q))).sort((a,b)=>a.order-b.order)}
+function renderAll(){renderPupils();renderStats();renderMarks();updateDocCount();updateLabelPreview()}
+function renderStats(){let total=db.pupils.length,pres=db.pupils.filter(p=>p.attendance==='حاضر').length;document.getElementById('sTotal').textContent=total;document.getElementById('sPresent').textContent=pres;document.getElementById('sAbsent').textContent=total-pres;document.getElementById('unitSummary').innerHTML=UNITS.map(u=>{let a=db.pupils.filter(p=>p.unit===u),pr=a.filter(p=>p.attendance==='حاضر').length;return `<tr><td>${esc(u)}</td><td>${a.length}</td><td>${pr}</td><td>${a.length-pr}</td></tr>`}).join('')}
+function renderPupils(){let rows=filtered();document.getElementById('pupilRows').innerHTML=rows.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.examNo)}</td><td>${esc(p.last)}</td><td>${esc(p.first)}</td><td>${esc(p.gender)}</td><td>${esc(p.dob)}</td><td>${esc(p.unit)}</td><td><select onchange="setAttendance('${p.id}',this.value)"><option ${p.attendance!=='حاضر'?'selected':''}>غائب</option><option ${p.attendance==='حاضر'?'selected':''}>حاضر</option></select></td><td class="no-print"><button class="danger" onclick="deletePupil('${p.id}')">حذف</button></td></tr>`).join('')}
+function setAttendance(id,v){let p=db.pupils.find(x=>x.id===id);if(p)p.attendance=v;save();renderStats()}
+function deletePupil(id){if(confirm('هل تريد حذف هذا المترشح؟')){db.pupils=db.pupils.filter(p=>p.id!==id);save();renderAll()}}
+function addPupil(){let last=prompt('النسب:');if(!last)return;let first=prompt('الاسم:')||'';let unit=prompt('الوحدة المدرسية (اكتب الاسم كما في اللائحة):',UNITS[0]);if(!UNITS.includes(unit)){alert('اسم الوحدة غير معتمد');return}let n=db.pupils.length+1;db.pupils.push({id:uid(),order:n,examNo:String(n).padStart(3,'0'),last,first,gender:'',dob:'',unit,attendance:'غائب'});save();renderAll()}
+function norm(s){return String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/\s+/g,' ').trim()}
+function findVal(row,keys){let ks=Object.keys(row);for(let k of ks)if(keys.some(x=>norm(k).includes(norm(x))))return row[k];return ''}
+async function importExcel(){let f=document.getElementById('excelFile').files[0];if(!f){alert('اختر ملف Excel أولاً');return}if(!window.XLSX){alert('تعذر تحميل مكتبة Excel. تحقق من الاتصال بالإنترنت.');return}let buf=await f.arrayBuffer(),wb=XLSX.read(buf,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(ws,{defval:''});if(!rows.length){alert('الملف لا يحتوي على بيانات');return}
+let added=0,defaultUnit=document.getElementById('defaultUnit').value;rows.forEach((r,i)=>{let last=findVal(r,['النسب','الاسم العائلي','nom','اسم العائلة','النسب العائلي']),first=findVal(r,['الاسم الشخصي','prénom','prenom','الاسم']);if(!last&&!first)return;let rawUnit=findVal(r,['الوحدة','المؤسسة','établissement','ecole','school']);let unit=UNITS.find(u=>norm(u)===norm(rawUnit))||defaultUnit;let dob=findVal(r,['تاريخ الازدياد','تاريخ الميلاد','date naissance','naissance']);if(dob instanceof Date)dob=dob.toISOString().slice(0,10);let order=db.pupils.length+1;db.pupils.push({id:uid(),order,examNo:String(order).padStart(3,'0'),last:String(last||''),first:String(first||''),gender:String(findVal(r,['الجنس','sexe','genre'])||''),dob:String(dob||''),unit,attendance:'غائب'});added++});save();renderAll();document.getElementById('importMessage').textContent=`تم استيراد ${added} مترشح(ين).`;alert(`اكتمل الاستيراد: ${added} مترشح(ين).`)}
+function downloadTemplate(){let csv='النسب,الاسم الشخصي,الجنس,تاريخ الازدياد,الوحدة المدرسية\\n';let blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'});downloadBlob(blob,'نموذج_لائحة_المترشحين.csv')}
+function downloadBlob(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function renderMarks(){let sub=document.getElementById('markSubject').value,unit=document.getElementById('markUnit').value;let ps=db.pupils.filter(p=>!unit||p.unit===unit);document.getElementById('markRows').innerHTML=ps.map(p=>{let k=sub+'::'+p.id,v=db.marks[k]??'';return `<tr><td>${esc(p.examNo)}</td><td>${esc(p.last+' '+p.first)}</td><td><input type="number" min="0" max="10" step=".25" value="${esc(v)}" style="width:95px" onchange="setMark('${k}',this.value)"></td></tr>`}).join('')}
+function setMark(k,v){if(v===''||Number(v)<0||Number(v)>10){delete db.marks[k]}else db.marks[k]=Number(v);save()}
+function updateDocCount(){let u=document.getElementById('docUnit').value;document.getElementById('docCount').textContent=`عدد المترشحين بالمركز: ${db.pupils.filter(p=>p.unit===u).length}`}
+function updateLabelPreview(){let u=document.getElementById('labelUnit').value||UNITS[0],ps=db.pupils.filter(p=>p.unit===u),date=document.getElementById('labelDate').value||'غير محدد';let settings=db.settings;let base=`<div class="ministry">المملكة المغربية<br>وزارة التربية الوطنية والتعليم الأولي والرياضة<br>${esc(settings.academy)}<br>${esc(settings.directorate)}<br><b>${esc(settings.schoolName)}</b></div>`;document.getElementById('hallPreview').innerHTML=base+`<h2>قاعة إجراء الامتحان</h2><div class="big">القاعة رقم 1</div><div class="info">مركز الإجراء: <b>${esc(u)}</b><br>عدد المترشحين: <b>${ps.length}</b><br>الموسم الدراسي: ${esc(settings.year)}</div><div class="smallnote">${esc(date)}</div>`;
+['day1','day2'].forEach((day,i)=>{let id=i?'day2Subjects':'day1Subjects',selected=[...document.querySelectorAll(`#${id} input:checked`)].map(x=>x.value);let label=i?'اليوم الثاني':'اليوم الأول';document.getElementById(day+'Preview').innerHTML=base+`<h2>ظرف امتحان ${label}</h2><div class="info">مركز الإجراء: <b>${esc(u)}</b><br>عدد المترشحين: <b>${ps.length}</b><br>تاريخ الإجراء: ${esc(date)}<br>الموسم الدراسي: ${esc(settings.year)}</div><div class="subjects"><b>المواد المتضمنة في الظرف</b><br>${selected.length?selected.map(esc).join('　 •　 '):'........................................................'}</div>`})}
+function printLabel(which){updateLabelPreview();document.querySelectorAll('.panel').forEach(p=>p.classList.remove('printing'));let panel=document.getElementById('labels');panel.classList.add('printing');['hallPreview','day1Preview','day2Preview'].forEach(id=>document.getElementById(id).style.display=(which==='all'||(which==='hall'&&id==='hallPreview')||(which==='day1'&&id==='day1Preview')||(which==='day2'&&id==='day2Preview'))?'block':'none');window.print();setTimeout(()=>{panel.classList.remove('printing');['hallPreview','day1Preview','day2Preview'].forEach(id=>document.getElementById(id).style.display='block')},500)}
+function printAllLabels(){printLabel('all')}
+function printTable(id,title){let el=document.getElementById(id),w=window.open('','_blank');w.document.write(`<html dir="rtl"><meta charset="utf-8"><title>${title}</title><style>body{font-family:Tahoma;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #777;padding:7px;text-align:right}th{background:#eee}</style><h2>${title} – مجموعة مدارس أموكر</h2>${el.outerHTML}</html>`);w.document.close();w.print()}
+function printCandidates(){let u=document.getElementById('docUnit').value,ps=db.pupils.filter(p=>p.unit===u);printGeneric(`لائحة المترشحين – ${u}`,['رقم الامتحان','النسب','الاسم','الجنس','تاريخ الازدياد'],ps.map(p=>[p.examNo,p.last,p.first,p.gender,p.dob]))}
+function printAttendance(){let u=document.getElementById('docUnit').value,ps=db.pupils.filter(p=>p.unit===u);printGeneric(`لائحة الحضور والغياب – ${u}`,['رقم الامتحان','النسب','الاسم','الحالة','التوقيع'],ps.map(p=>[p.examNo,p.last,p.first,p.attendance,'']))}
+function printGeneric(title,heads,rows){let w=window.open('','_blank');w.document.write(`<html dir="rtl"><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Tahoma;padding:22px}h2{text-align:center}table{border-collapse:collapse;width:100%}td,th{border:1px solid #555;padding:8px;text-align:right}th{background:#eee}</style><h2>${esc(db.settings.schoolName)}</h2><h3>${esc(title)}</h3><p>الموسم الدراسي ${esc(db.settings.year)} – عدد المترشحين: ${rows.length}</p><table><thead><tr>${heads.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></html>`);w.document.close();w.print()}
+function printDeskCards(){let u=document.getElementById('docUnit').value,ps=db.pupils.filter(p=>p.unit===u);let w=window.open('','_blank');w.document.write(`<html dir="rtl"><meta charset="utf-8"><style>body{font-family:Tahoma;display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{border:1px solid #333;height:125px;text-align:center;padding:8px;break-inside:avoid}.num{font-size:32px;font-weight:bold;color:#12345a}</style>${ps.map(p=>`<div class="card"><b>${esc(db.settings.schoolName)}</b><br>${esc(u)}<br><span class="num">${esc(p.examNo)}</span><br>${esc(p.last)} ${esc(p.first)}</div>`).join('')}</html>`);w.document.close();w.print()}
+function printCurrentMarks(){let sub=document.getElementById('markSubject').value,unit=document.getElementById('markUnit').value,ps=db.pupils.filter(p=>p.unit===unit);printGeneric(`شبكة تنقيط ${sub} – ${unit}`,['رقم الامتحان','النسب والاسم','النقطة / 10'],ps.map(p=>[p.examNo,p.last+' '+p.first,db.marks[sub+'::'+p.id]??'']))}
+function printMarksByUnit(){let unit=document.getElementById('docUnit').value,sub=SUBJECTS[0];document.getElementById('markUnit').value=unit;document.getElementById('markSubject').value=sub;renderMarks();document.querySelector('[data-panel="marks"]').click()}
+function saveSettings(){db.settings={schoolName:document.getElementById('schoolName').value,year:document.getElementById('schoolYear').value,academy:document.getElementById('academy').value,directorate:document.getElementById('directorate').value};save();renderAll();alert('تم حفظ الإعدادات')}
+function exportBackup(){downloadBlob(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'نسخة_احتياطية_اموكر.json')}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.pupils))throw Error();db={...db,...x};save();renderAll();alert('تم استرجاع النسخة الاحتياطية')}catch(err){alert('ملف النسخة الاحتياطية غير صالح')}};r.readAsText(f)}
+load();init();
+</script></body></html>
